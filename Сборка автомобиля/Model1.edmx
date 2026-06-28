@@ -1,0 +1,611 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище CarAssemblyDBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="CarBodies">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="BodyType" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CarConfigurations">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserId" Type="int" Nullable="false" />
+          <Property Name="BodyId" Type="int" Nullable="false" />
+          <Property Name="EngineId" Type="int" Nullable="false" />
+          <Property Name="TransmissionId" Type="int" Nullable="false" />
+          <Property Name="WheelId" Type="int" Nullable="false" />
+          <Property Name="InteriorId" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="IsPublic" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Engines">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Power" Type="int" Nullable="false" />
+          <Property Name="CarBodyId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Interiors">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Material" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CarBodyId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Transmissions">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="CarBodyId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Password" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="FullName" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Wheels">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Size" Type="int" Nullable="false" />
+          <Property Name="CarBodyId" Type="int" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__CarConfig__BodyI__48CFD27E">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="BodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__Engin__49C3F6B7">
+          <End Role="Engines" Type="Self.Engines" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Engines">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="EngineId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__Inter__4CA06362">
+          <End Role="Interiors" Type="Self.Interiors" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Interiors">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="InteriorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__Trans__4AB81AF0">
+          <End Role="Transmissions" Type="Self.Transmissions" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Transmissions">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="TransmissionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__UserI__47DBAE45">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__Wheel__4BAC3F29">
+          <End Role="Wheels" Type="Self.Wheels" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Wheels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="WheelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Engines__CarBody__3C69FB99">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="Engines" Type="Self.Engines" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Engines">
+              <PropertyRef Name="CarBodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Interiors__CarBo__44FF419A">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="Interiors" Type="Self.Interiors" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Interiors">
+              <PropertyRef Name="CarBodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Transmiss__CarBo__3F466844">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="Transmissions" Type="Self.Transmissions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Transmissions">
+              <PropertyRef Name="CarBodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Wheels__CarBodyI__4222D4EF">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="Wheels" Type="Self.Wheels" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Wheels">
+              <PropertyRef Name="CarBodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище CarAssemblyDBModelContainer">
+          <EntitySet Name="CarBodies" EntityType="Self.CarBodies" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CarConfigurations" EntityType="Self.CarConfigurations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Engines" EntityType="Self.Engines" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Interiors" EntityType="Self.Interiors" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Transmissions" EntityType="Self.Transmissions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Wheels" EntityType="Self.Wheels" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__CarConfig__BodyI__48CFD27E" Association="Self.FK__CarConfig__BodyI__48CFD27E">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__Engin__49C3F6B7" Association="Self.FK__CarConfig__Engin__49C3F6B7">
+            <End Role="Engines" EntitySet="Engines" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__Inter__4CA06362" Association="Self.FK__CarConfig__Inter__4CA06362">
+            <End Role="Interiors" EntitySet="Interiors" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__Trans__4AB81AF0" Association="Self.FK__CarConfig__Trans__4AB81AF0">
+            <End Role="Transmissions" EntitySet="Transmissions" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__UserI__47DBAE45" Association="Self.FK__CarConfig__UserI__47DBAE45">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__Wheel__4BAC3F29" Association="Self.FK__CarConfig__Wheel__4BAC3F29">
+            <End Role="Wheels" EntitySet="Wheels" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Engines__CarBody__3C69FB99" Association="Self.FK__Engines__CarBody__3C69FB99">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="Engines" EntitySet="Engines" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Interiors__CarBo__44FF419A" Association="Self.FK__Interiors__CarBo__44FF419A">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="Interiors" EntitySet="Interiors" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Transmiss__CarBo__3F466844" Association="Self.FK__Transmiss__CarBo__3F466844">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="Transmissions" EntitySet="Transmissions" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Wheels__CarBodyI__4222D4EF" Association="Self.FK__Wheels__CarBodyI__4222D4EF">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="Wheels" EntitySet="Wheels" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="CarAssemblyDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="CarBodies">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="BodyType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CarConfigurations" Relationship="Self.FK__CarConfig__BodyI__48CFD27E" FromRole="CarBodies" ToRole="CarConfigurations" />
+          <NavigationProperty Name="Engines" Relationship="Self.FK__Engines__CarBody__3C69FB99" FromRole="CarBodies" ToRole="Engines" />
+          <NavigationProperty Name="Interiors" Relationship="Self.FK__Interiors__CarBo__44FF419A" FromRole="CarBodies" ToRole="Interiors" />
+          <NavigationProperty Name="Transmissions" Relationship="Self.FK__Transmiss__CarBo__3F466844" FromRole="CarBodies" ToRole="Transmissions" />
+          <NavigationProperty Name="Wheels" Relationship="Self.FK__Wheels__CarBodyI__4222D4EF" FromRole="CarBodies" ToRole="Wheels" />
+        </EntityType>
+        <EntityType Name="CarConfigurations">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserId" Type="Int32" Nullable="false" />
+          <Property Name="BodyId" Type="Int32" Nullable="false" />
+          <Property Name="EngineId" Type="Int32" Nullable="false" />
+          <Property Name="TransmissionId" Type="Int32" Nullable="false" />
+          <Property Name="WheelId" Type="Int32" Nullable="false" />
+          <Property Name="InteriorId" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="IsPublic" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="CarBodies" Relationship="Self.FK__CarConfig__BodyI__48CFD27E" FromRole="CarConfigurations" ToRole="CarBodies" />
+          <NavigationProperty Name="Engines" Relationship="Self.FK__CarConfig__Engin__49C3F6B7" FromRole="CarConfigurations" ToRole="Engines" />
+          <NavigationProperty Name="Interiors" Relationship="Self.FK__CarConfig__Inter__4CA06362" FromRole="CarConfigurations" ToRole="Interiors" />
+          <NavigationProperty Name="Transmissions" Relationship="Self.FK__CarConfig__Trans__4AB81AF0" FromRole="CarConfigurations" ToRole="Transmissions" />
+          <NavigationProperty Name="Users" Relationship="Self.FK__CarConfig__UserI__47DBAE45" FromRole="CarConfigurations" ToRole="Users" />
+          <NavigationProperty Name="Wheels" Relationship="Self.FK__CarConfig__Wheel__4BAC3F29" FromRole="CarConfigurations" ToRole="Wheels" />
+        </EntityType>
+        <EntityType Name="Engines">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Power" Type="Int32" Nullable="false" />
+          <Property Name="CarBodyId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CarBodies" Relationship="Self.FK__Engines__CarBody__3C69FB99" FromRole="Engines" ToRole="CarBodies" />
+          <NavigationProperty Name="CarConfigurations" Relationship="Self.FK__CarConfig__Engin__49C3F6B7" FromRole="Engines" ToRole="CarConfigurations" />
+        </EntityType>
+        <EntityType Name="Interiors">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Material" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CarBodyId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CarBodies" Relationship="Self.FK__Interiors__CarBo__44FF419A" FromRole="Interiors" ToRole="CarBodies" />
+          <NavigationProperty Name="CarConfigurations" Relationship="Self.FK__CarConfig__Inter__4CA06362" FromRole="Interiors" ToRole="CarConfigurations" />
+        </EntityType>
+        <EntityType Name="Transmissions">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="CarBodyId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CarBodies" Relationship="Self.FK__Transmiss__CarBo__3F466844" FromRole="Transmissions" ToRole="CarBodies" />
+          <NavigationProperty Name="CarConfigurations" Relationship="Self.FK__CarConfig__Trans__4AB81AF0" FromRole="Transmissions" ToRole="CarConfigurations" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Password" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FullName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="CarConfigurations" Relationship="Self.FK__CarConfig__UserI__47DBAE45" FromRole="Users" ToRole="CarConfigurations" />
+        </EntityType>
+        <EntityType Name="Wheels">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Size" Type="Int32" Nullable="false" />
+          <Property Name="CarBodyId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="CarBodies" Relationship="Self.FK__Wheels__CarBodyI__4222D4EF" FromRole="Wheels" ToRole="CarBodies" />
+          <NavigationProperty Name="CarConfigurations" Relationship="Self.FK__CarConfig__Wheel__4BAC3F29" FromRole="Wheels" ToRole="CarConfigurations" />
+        </EntityType>
+        <Association Name="FK__CarConfig__BodyI__48CFD27E">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="BodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Engines__CarBody__3C69FB99">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="Engines" Type="Self.Engines" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Engines">
+              <PropertyRef Name="CarBodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Interiors__CarBo__44FF419A">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="Interiors" Type="Self.Interiors" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Interiors">
+              <PropertyRef Name="CarBodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Transmiss__CarBo__3F466844">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="Transmissions" Type="Self.Transmissions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Transmissions">
+              <PropertyRef Name="CarBodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Wheels__CarBodyI__4222D4EF">
+          <End Role="CarBodies" Type="Self.CarBodies" Multiplicity="1" />
+          <End Role="Wheels" Type="Self.Wheels" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="CarBodies">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Wheels">
+              <PropertyRef Name="CarBodyId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__Engin__49C3F6B7">
+          <End Role="Engines" Type="Self.Engines" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Engines">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="EngineId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__Inter__4CA06362">
+          <End Role="Interiors" Type="Self.Interiors" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Interiors">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="InteriorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__Trans__4AB81AF0">
+          <End Role="Transmissions" Type="Self.Transmissions" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Transmissions">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="TransmissionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__UserI__47DBAE45">
+          <End Role="Users" Type="Self.Users" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Users">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="UserId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__CarConfig__Wheel__4BAC3F29">
+          <End Role="Wheels" Type="Self.Wheels" Multiplicity="1" />
+          <End Role="CarConfigurations" Type="Self.CarConfigurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Wheels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="CarConfigurations">
+              <PropertyRef Name="WheelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="CarAssemblyDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="CarBodies" EntityType="Self.CarBodies" />
+          <EntitySet Name="CarConfigurations" EntityType="Self.CarConfigurations" />
+          <EntitySet Name="Engines" EntityType="Self.Engines" />
+          <EntitySet Name="Interiors" EntityType="Self.Interiors" />
+          <EntitySet Name="Transmissions" EntityType="Self.Transmissions" />
+          <EntitySet Name="Users" EntityType="Self.Users" />
+          <EntitySet Name="Wheels" EntityType="Self.Wheels" />
+          <AssociationSet Name="FK__CarConfig__BodyI__48CFD27E" Association="Self.FK__CarConfig__BodyI__48CFD27E">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Engines__CarBody__3C69FB99" Association="Self.FK__Engines__CarBody__3C69FB99">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="Engines" EntitySet="Engines" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Interiors__CarBo__44FF419A" Association="Self.FK__Interiors__CarBo__44FF419A">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="Interiors" EntitySet="Interiors" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Transmiss__CarBo__3F466844" Association="Self.FK__Transmiss__CarBo__3F466844">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="Transmissions" EntitySet="Transmissions" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Wheels__CarBodyI__4222D4EF" Association="Self.FK__Wheels__CarBodyI__4222D4EF">
+            <End Role="CarBodies" EntitySet="CarBodies" />
+            <End Role="Wheels" EntitySet="Wheels" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__Engin__49C3F6B7" Association="Self.FK__CarConfig__Engin__49C3F6B7">
+            <End Role="Engines" EntitySet="Engines" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__Inter__4CA06362" Association="Self.FK__CarConfig__Inter__4CA06362">
+            <End Role="Interiors" EntitySet="Interiors" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__Trans__4AB81AF0" Association="Self.FK__CarConfig__Trans__4AB81AF0">
+            <End Role="Transmissions" EntitySet="Transmissions" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__UserI__47DBAE45" Association="Self.FK__CarConfig__UserI__47DBAE45">
+            <End Role="Users" EntitySet="Users" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__CarConfig__Wheel__4BAC3F29" Association="Self.FK__CarConfig__Wheel__4BAC3F29">
+            <End Role="Wheels" EntitySet="Wheels" />
+            <End Role="CarConfigurations" EntitySet="CarConfigurations" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище CarAssemblyDBModelContainer" CdmEntityContainer="CarAssemblyDBEntities">
+          <EntitySetMapping Name="CarBodies">
+            <EntityTypeMapping TypeName="CarAssemblyDBModel.CarBodies">
+              <MappingFragment StoreEntitySet="CarBodies">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="BodyType" ColumnName="BodyType" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CarConfigurations">
+            <EntityTypeMapping TypeName="CarAssemblyDBModel.CarConfigurations">
+              <MappingFragment StoreEntitySet="CarConfigurations">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="UserId" ColumnName="UserId" />
+                <ScalarProperty Name="BodyId" ColumnName="BodyId" />
+                <ScalarProperty Name="EngineId" ColumnName="EngineId" />
+                <ScalarProperty Name="TransmissionId" ColumnName="TransmissionId" />
+                <ScalarProperty Name="WheelId" ColumnName="WheelId" />
+                <ScalarProperty Name="InteriorId" ColumnName="InteriorId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="IsPublic" ColumnName="IsPublic" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Engines">
+            <EntityTypeMapping TypeName="CarAssemblyDBModel.Engines">
+              <MappingFragment StoreEntitySet="Engines">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Power" ColumnName="Power" />
+                <ScalarProperty Name="CarBodyId" ColumnName="CarBodyId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Interiors">
+            <EntityTypeMapping TypeName="CarAssemblyDBModel.Interiors">
+              <MappingFragment StoreEntitySet="Interiors">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Material" ColumnName="Material" />
+                <ScalarProperty Name="CarBodyId" ColumnName="CarBodyId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Transmissions">
+            <EntityTypeMapping TypeName="CarAssemblyDBModel.Transmissions">
+              <MappingFragment StoreEntitySet="Transmissions">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="CarBodyId" ColumnName="CarBodyId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="CarAssemblyDBModel.Users">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Login" ColumnName="Login" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="FullName" ColumnName="FullName" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Wheels">
+            <EntityTypeMapping TypeName="CarAssemblyDBModel.Wheels">
+              <MappingFragment StoreEntitySet="Wheels">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Size" ColumnName="Size" />
+                <ScalarProperty Name="CarBodyId" ColumnName="CarBodyId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="a8857906be1c424f876f7910c175f659" Name="Diagram1">
+        <EntityTypeShape EntityType="CarAssemblyDBModel.CarBodies" Width="1.5" PointX="0.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CarAssemblyDBModel.CarConfigurations" Width="1.5" PointX="5.25" PointY="12" IsExpanded="true" />
+        <EntityTypeShape EntityType="CarAssemblyDBModel.Engines" Width="1.5" PointX="3" PointY="8.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="CarAssemblyDBModel.Interiors" Width="1.5" PointX="3" PointY="11.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CarAssemblyDBModel.Transmissions" Width="1.5" PointX="3" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CarAssemblyDBModel.Users" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="CarAssemblyDBModel.Wheels" Width="1.5" PointX="3" PointY="17.625" IsExpanded="true" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__CarConfig__BodyI__48CFD27E" ManuallyRouted="false" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__Engines__CarBody__3C69FB99" ManuallyRouted="false" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__Interiors__CarBo__44FF419A" ManuallyRouted="false" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__Transmiss__CarBo__3F466844" ManuallyRouted="false" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__Wheels__CarBodyI__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__CarConfig__Engin__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__CarConfig__Inter__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__CarConfig__Trans__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__CarConfig__UserI__47DBAE45" ManuallyRouted="false" />
+        <AssociationConnector Association="CarAssemblyDBModel.FK__CarConfig__Wheel__4BAC3F29" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

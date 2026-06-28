@@ -1,0 +1,110 @@
+﻿<Window x:Class="Сборка_обеда_в_столовой.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Сборка обеда в столовой" Height="600" Width="950"
+        MinHeight="500" MinWidth="800">
+    <TabControl Margin="10">
+        <TabItem Header="Меню">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <GroupBox Header="Блюда">
+                    <DataGrid x:Name="dgDishes" AutoGenerateColumns="False" IsReadOnly="True"
+                              SelectionMode="Single" Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Тип" Binding="{Binding TypeName}" Width="100"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:C0}}" Width="90"/>
+                            <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="200"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </GroupBox>
+                <GroupBox Grid.Row="1" Header="Готовые обеды" Margin="0,10,0,0">
+                    <DataGrid x:Name="dgCombos" AutoGenerateColumns="False" IsReadOnly="True"
+                              SelectionMode="Single" Margin="5">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price, StringFormat={}{0:C0}}" Width="90"/>
+                            <DataGridTextColumn Header="Состав" Binding="{Binding DishesText}" Width="250"/>
+                            <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="180"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </GroupBox>
+            </Grid>
+        </TabItem>
+        <TabItem Header="Собрать поднос">
+            <Grid Margin="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <UniformGrid Columns="2" Margin="0,0,0,15">
+                    <StackPanel Margin="0,0,15,10">
+                        <TextBlock Text="Суп" FontWeight="SemiBold"/>
+                        <ComboBox x:Name="cbSoup" DisplayMemberPath="Name"
+                                  SelectionChanged="TraySelection_Changed"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,0,10">
+                        <TextBlock Text="Второе" FontWeight="SemiBold"/>
+                        <ComboBox x:Name="cbMain" DisplayMemberPath="Name"
+                                  SelectionChanged="TraySelection_Changed"/>
+                    </StackPanel>
+                    <StackPanel Margin="0,0,15,0">
+                        <TextBlock Text="Салат" FontWeight="SemiBold"/>
+                        <ComboBox x:Name="cbSalad" DisplayMemberPath="Name"
+                                  SelectionChanged="TraySelection_Changed"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="Напиток" FontWeight="SemiBold"/>
+                        <ComboBox x:Name="cbDrink" DisplayMemberPath="Name"
+                                  SelectionChanged="TraySelection_Changed"/>
+                    </StackPanel>
+                </UniformGrid>
+                <GroupBox Grid.Row="1" Header="Содержимое подноса">
+                    <ListBox x:Name="lbTray" Margin="5"/>
+                </GroupBox>
+                <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+                    <TextBlock x:Name="txtTrayTotal" VerticalAlignment="Center" FontWeight="Bold" Margin="0,0,15,0"/>
+                    <Button Content="Очистить поднос" Padding="12,6" Click="BtnClearTray_Click"/>
+                </StackPanel>
+            </Grid>
+        </TabItem>
+        <TabItem Header="Оформить заказ" x:Name="tabCheckout">
+            <Grid Margin="10">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="320"/>
+                </Grid.ColumnDefinitions>
+                <GroupBox Header="Ваш заказ">
+                    <StackPanel Margin="10">
+                        <ListBox x:Name="lbOrderItems" Height="180"/>
+                        <TextBlock x:Name="txtOrderTotal" FontWeight="Bold" FontSize="16" Margin="0,10,0,0"/>
+                    </StackPanel>
+                </GroupBox>
+                <GroupBox Grid.Column="1" Header="Оплата и место" Margin="10,0,0,0">
+                    <StackPanel Margin="10">
+                        <TextBlock Text="Свободное место"/>
+                        <ComboBox x:Name="cbSeat" SelectionChanged="CbSeat_SelectionChanged" Margin="0,0,0,10"/>
+                        <TextBlock Text="Способ оплаты"/>
+                        <ComboBox x:Name="cbPayment" Margin="0,0,0,10"
+                                  SelectionChanged="CbPayment_SelectionChanged">
+                            <ComboBoxItem Content="Наличные"/>
+                            <ComboBoxItem Content="Карта"/>
+                        </ComboBox>
+                        <StackPanel x:Name="pnlCash" Visibility="Collapsed">
+                            <TextBlock Text="Сумма от клиента (₽)"/>
+                            <TextBox x:Name="txtCashGiven" Margin="0,0,0,5"
+                                     TextChanged="TxtCashGiven_TextChanged"/>
+                            <TextBlock x:Name="txtChange" FontWeight="SemiBold"/>
+                        </StackPanel>
+                        <Button Content="Оформить заказ" Margin="0,15,0,0" Padding="15,8"
+                                Click="BtnPlaceOrder_Click"/>
+                    </StackPanel>
+                </GroupBox>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</Window>

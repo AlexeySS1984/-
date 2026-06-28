@@ -1,0 +1,83 @@
+<Window x:Class="Оценка_отелей.HotelDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Информация об отеле" Height="580" Width="700"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,15">
+            <TextBlock x:Name="txtHotelName" FontSize="20" FontWeight="Bold"/>
+            <TextBlock x:Name="txtHotelCity" Margin="0,4,0,0"/>
+            <TextBlock x:Name="txtHotelAddress" Margin="0,2,0,0"/>
+            <TextBlock x:Name="txtHotelDescription" Margin="0,6,0,0" TextWrapping="Wrap"/>
+        </StackPanel>
+
+        <GroupBox Grid.Row="1" Header="Оставить отзыв" Margin="0,0,0,10" Padding="10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Text="Чистота (1-5):" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cbCleanliness" Grid.Column="1" Margin="5,3" SelectedIndex="4">
+                    <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/>
+                    <ComboBoxItem Content="4"/><ComboBoxItem Content="5"/>
+                </ComboBox>
+
+                <TextBlock Grid.Row="1" Text="Сервис (1-5):" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cbService" Grid.Row="1" Grid.Column="1" Margin="5,3" SelectedIndex="4">
+                    <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/>
+                    <ComboBoxItem Content="4"/><ComboBoxItem Content="5"/>
+                </ComboBox>
+
+                <TextBlock Grid.Row="2" Text="Комфорт (1-5):" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cbComfort" Grid.Row="2" Grid.Column="1" Margin="5,3" SelectedIndex="4">
+                    <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/>
+                    <ComboBoxItem Content="4"/><ComboBoxItem Content="5"/>
+                </ComboBox>
+
+                <TextBlock Grid.Row="3" Text="Расположение (1-5):" VerticalAlignment="Center"/>
+                <ComboBox x:Name="cbLocation" Grid.Row="3" Grid.Column="1" Margin="5,3" SelectedIndex="4">
+                    <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/>
+                    <ComboBoxItem Content="4"/><ComboBoxItem Content="5"/>
+                </ComboBox>
+
+                <TextBlock Grid.Row="4" Text="Комментарий:" VerticalAlignment="Top" Margin="0,6,0,0"/>
+                <TextBox x:Name="txtComment" Grid.Row="4" Grid.Column="1" Margin="5,3" Height="60"
+                         TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"/>
+
+                <Button Grid.Row="5" Grid.ColumnSpan="2" Content="Отправить отзыв"
+                        Margin="0,10,0,0" Height="32" Click="BtnSubmitReview_Click"/>
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Grid.Row="2" Header="Отзывы" Padding="5">
+            <DataGrid x:Name="dgReviews" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Автор" Binding="{Binding User.FullName}" Width="120"/>
+                    <DataGridTextColumn Header="Чистота" Binding="{Binding CleanlinessRating}" Width="60"/>
+                    <DataGridTextColumn Header="Сервис" Binding="{Binding ServiceRating}" Width="60"/>
+                    <DataGridTextColumn Header="Комфорт" Binding="{Binding ComfortRating}" Width="60"/>
+                    <DataGridTextColumn Header="Расположение" Binding="{Binding LocationRating}" Width="90"/>
+                    <DataGridTextColumn Header="Комментарий" Binding="{Binding Comment}" Width="*"/>
+                    <DataGridTextColumn Header="Дата" Binding="{Binding ReviewDate, StringFormat=dd.MM.yyyy}" Width="80"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+</Window>

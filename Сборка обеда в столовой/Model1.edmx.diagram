@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="e974d4bfbfcd472fab5af22f19da4d91" Name="Diagram1">
+        <EntityTypeShape EntityType="CanteenDBModel.Combos" Width="1.5" PointX="0.75" PointY="3.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CanteenDBModel.Dishes" Width="1.5" PointX="3" PointY="3.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CanteenDBModel.DishTypes" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CanteenDBModel.OrderItems" Width="1.5" PointX="5.25" PointY="3.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CanteenDBModel.Orders" Width="1.5" PointX="3" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CanteenDBModel.Seats" Width="1.5" PointX="0.75" PointY="8.625" IsExpanded="true" />
+        <AssociationConnector Association="CanteenDBModel.FK__OrderItem__Combo__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="CanteenDBModel.FK__Dishes__TypeId__398D8EEE" ManuallyRouted="false" />
+        <AssociationConnector Association="CanteenDBModel.FK__OrderItem__DishI__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="CanteenDBModel.FK__OrderItem__Order__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="CanteenDBModel.FK__Orders__SeatId__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="CanteenDBModel.ComboDishes" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
